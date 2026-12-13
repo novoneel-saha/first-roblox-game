@@ -56,7 +56,7 @@ def apply(matrix: list[list[float]], v: tuple[float, float, float]) -> tuple[flo
     return tuple(sum(matrix[r][c] * v[c] for c in range(3)) for r in range(3))  # type: ignore[return-value]
 
 
-def part(name, size, pos, rgb, material="SmoothPlastic", rotation=IDENTITY, shape=None, children=None):
+def part(name, size, pos, rgb, material="SmoothPlastic", rotation=IDENTITY, shape=None, children=None, moves=None):
     props = {
         "Anchored": True,
         "CanCollide": False,
@@ -71,6 +71,10 @@ def part(name, size, pos, rgb, material="SmoothPlastic", rotation=IDENTITY, shap
     if shape:
         props["Shape"] = shape
     node = {"name": name, "className": "Part", "properties": props}
+    if moves:
+        # Which moving group the part belongs to ("Slide" or "Magazine"); the game welds the
+        # group to its root part so the slide can cycle and the magazine can drop out.
+        node["attributes"] = {"Moves": moves}
     if children:
         node["children"] = children
     return node
@@ -113,30 +117,30 @@ def build() -> dict:
         ],
     }
     parts.append(part("Slide", (slide_w, slide_h, slide_len), (0, slide_y, -slide_len / 2), SLIDE, "Metal",
-                      children=[marking]))
+                      children=[marking], moves="Slide"))
 
     # Rear cocking serrations: dark grooves on both sides.
     for i in range(6):
         z = -6 - i * 4.2
         for side, x in (("L", -(slide_w / 2 + 0.25)), ("R", slide_w / 2 + 0.25)):
-            parts.append(part(f"Serration{side}{i + 1}", (0.5, 21, 1.6), (x, slide_y, z), DARK))
+            parts.append(part(f"Serration{side}{i + 1}", (0.5, 21, 1.6), (x, slide_y, z), DARK, moves="Slide"))
 
     # Ejection port: barrel hood visible on top, port edge on the right side.
-    parts.append(part("BarrelHood", (13, 1.0, 34), (1.5, 127.4, -64), STEEL, "Metal"))
-    parts.append(part("EjectionPortEdge", (0.5, 8, 34), (slide_w / 2 + 0.25, 122, -64), DARK))
+    parts.append(part("BarrelHood", (13, 1.0, 34), (1.5, 127.4, -64), STEEL, "Metal", moves="Slide"))
+    parts.append(part("EjectionPortEdge", (0.5, 8, 34), (slide_w / 2 + 0.25, 122, -64), DARK, moves="Slide"))
 
     # Muzzle: barrel crown, bore, and the recoil spring hole under it.
-    parts.append(part("BarrelCrown", (1.2, 14, 14), (0, 115, -186.6), STEEL, "Metal", ALONG_Z, "Cylinder"))
-    parts.append(part("Bore", (1.3, 9, 9), (0, 115, -186.65), DARK, rotation=ALONG_Z, shape="Cylinder"))
-    parts.append(part("RecoilSpringHole", (0.6, 8, 8), (0, 103, -186.3), DARK, rotation=ALONG_Z, shape="Cylinder"))
+    parts.append(part("BarrelCrown", (1.2, 14, 14), (0, 115, -186.6), STEEL, "Metal", ALONG_Z, "Cylinder", moves="Slide"))
+    parts.append(part("Bore", (1.3, 9, 9), (0, 115, -186.65), DARK, rotation=ALONG_Z, shape="Cylinder", moves="Slide"))
+    parts.append(part("RecoilSpringHole", (0.6, 8, 8), (0, 103, -186.3), DARK, rotation=ALONG_Z, shape="Cylinder", moves="Slide"))
 
     # Sights: front post with a white dot; U-notch rear sight with white outline.
-    parts.append(part("FrontSight", (3.4, 5.5, 6), (0, 129.75, -179), DARK))
-    parts.append(part("FrontSightDot", (1.4, 1.4, 0.4), (0, 130.6, -175.8), WHITE, "Neon"))
-    parts.append(part("RearSightBase", (22, 3, 7), (0, 128.5, -12), DARK))
+    parts.append(part("FrontSight", (3.4, 5.5, 6), (0, 129.75, -179), DARK, moves="Slide"))
+    parts.append(part("FrontSightDot", (1.4, 1.4, 0.4), (0, 130.6, -175.8), WHITE, "Neon", moves="Slide"))
+    parts.append(part("RearSightBase", (22, 3, 7), (0, 128.5, -12), DARK, moves="Slide"))
     for side, x in (("L", -7.25), ("R", 7.25)):
-        parts.append(part(f"RearSightPost{side}", (7.5, 3.5, 7), (x, 131.75, -12), DARK))
-        parts.append(part(f"RearSightMark{side}", (3.5, 1.2, 0.4), (x, 131.6, -8.3), WHITE, "Neon"))
+        parts.append(part(f"RearSightPost{side}", (7.5, 3.5, 7), (x, 131.75, -12), DARK, moves="Slide"))
+        parts.append(part(f"RearSightMark{side}", (3.5, 1.2, 0.4), (x, 131.6, -8.3), WHITE, "Neon", moves="Slide"))
 
     # --- Frame -----------------------------------------------------------------
     parts.append(part("Frame", (23, 16, 178), (0, 91, -95), FRAME, "SmoothPlastic"))
@@ -167,7 +171,10 @@ def build() -> dict:
     parts.append(part("Grip", (grip_w, grip_len, grip_d), along_grip(grip_len / 2), FRAME, "SmoothPlastic", grip_rot))
     # Textured side panels, slightly proud of the grip so the texture shows.
     parts.append(part("GripTexture", (grip_w + 0.6, 52, 38), along_grip(45), GRIP_TEXTURE, "Concrete", grip_rot))
-    parts.append(part("MagazineBase", (30, 7, 51), along_grip(grip_len + 3.5), DARK, "SmoothPlastic", grip_rot))
+    # Magazine body: hidden inside the grip until it drops out during a reload.
+    parts.append(part("Magazine", (grip_w - 4, grip_len - 4, grip_d - 6), along_grip(grip_len / 2 + 2), DARK,
+                      "SmoothPlastic", grip_rot, moves="Magazine"))
+    parts.append(part("MagazineBase", (30, 7, 51), along_grip(grip_len + 3.5), DARK, "SmoothPlastic", grip_rot, moves="Magazine"))
 
     return {
         "className": "Model",

@@ -53,6 +53,9 @@
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
       },
+      "attributes": {
+        "Moves": "Slide"
+      },
       "children": [
         {
           "name": "Marking",
@@ -157,6 +160,9 @@
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -205,6 +211,9 @@
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -253,6 +262,9 @@
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -301,6 +313,9 @@
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -349,6 +364,9 @@
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -397,6 +415,9 @@
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -445,6 +466,9 @@
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -493,6 +517,9 @@
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -541,6 +568,9 @@
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -589,6 +619,9 @@
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -637,6 +670,9 @@
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -685,6 +721,9 @@
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -733,6 +772,9 @@
         "Material": "Metal",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -781,6 +823,9 @@
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -830,6 +875,9 @@
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth",
         "Shape": "Cylinder"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -879,6 +927,9 @@
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth",
         "Shape": "Cylinder"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -928,6 +979,9 @@
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth",
         "Shape": "Cylinder"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -976,6 +1030,9 @@
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -1024,6 +1081,9 @@
         "Material": "Neon",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -1072,6 +1132,9 @@
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -1120,6 +1183,9 @@
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -1168,6 +1234,9 @@
         "Material": "Neon",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -1216,6 +1285,9 @@
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -1264,6 +1336,9 @@
         "Material": "Neon",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Slide"
       }
     },
     {
@@ -1843,6 +1918,57 @@
       }
     },
     {
+      "name": "Magazine",
+      "className": "Part",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "CanTouch": false,
+        "Size": [
+          0.08929,
+          0.27857,
+          0.15
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              0.0,
+              0.15394,
+              -0.08112
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0.951057,
+                0.309017
+              ],
+              [
+                0,
+                -0.309017,
+                0.951057
+              ]
+            ]
+          }
+        },
+        "Color": [
+          0.0392,
+          0.0392,
+          0.0392
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Magazine"
+      }
+    },
+    {
       "name": "MagazineBase",
       "className": "Part",
       "properties": {
@@ -1888,6 +2014,9 @@
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth"
+      },
+      "attributes": {
+        "Moves": "Magazine"
       }
     }
   ]

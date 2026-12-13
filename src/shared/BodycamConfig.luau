@@ -53,9 +53,19 @@ local BodycamConfig = table.freeze({
 		VignetteOpacity = 0.55, -- 0 = no vignette, 1 = solid black edges
 	}),
 
+	-- First-person arms shown while holding a weapon (a uniform sleeve and gloves).
+	Viewmodel = table.freeze({
+		SleeveColor = Color3.fromRGB(38, 44, 56),
+		SleeveMaterial = Enum.Material.Fabric,
+		GloveColor = Color3.fromRGB(24, 24, 26),
+		GloveMaterial = Enum.Material.SmoothPlastic,
+	}),
+
 	Hud = table.freeze({
 		DeviceId = "CAM-07",
 		BlinkSeconds = 0.6,
+		-- No live ammo counter: players hold the check key to look at the magazine instead.
+		ShowAmmoCounter = false,
 	}),
 })
 

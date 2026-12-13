@@ -15,12 +15,17 @@ local SPRINT_ACTION = "BodycamSprint"
 
 local player = Players.LocalPlayer
 local sprinting = false
+local aimWalkSpeed: number? = nil -- set while aiming down sights; blocks sprinting
 
 local function applySpeed()
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if humanoid then
-		humanoid.WalkSpeed = if sprinting then BodycamConfig.SprintSpeed else BodycamConfig.WalkSpeed
+		if aimWalkSpeed then
+			humanoid.WalkSpeed = aimWalkSpeed
+		else
+			humanoid.WalkSpeed = if sprinting then BodycamConfig.SprintSpeed else BodycamConfig.WalkSpeed
+		end
 	end
 end
 
@@ -40,11 +45,22 @@ end
 
 local function onCharacterAdded(character: Model)
 	sprinting = false
+	aimWalkSpeed = nil
 	character:WaitForChild("Humanoid")
 	applySpeed()
 end
 
 local Movement = {}
+
+function Movement.isSprinting(): boolean
+	return sprinting and aimWalkSpeed == nil
+end
+
+-- While aiming, walk at the given speed and don't sprint. Pass nil to stop aiming.
+function Movement.setAimWalkSpeed(speed: number?)
+	aimWalkSpeed = speed
+	applySpeed()
+end
 
 function Movement.start()
 	player.CharacterAdded:Connect(onCharacterAdded)

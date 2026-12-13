@@ -4,6 +4,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local StarterGui = game:GetService("StarterGui")
+local UserInputService = game:GetService("UserInputService")
 
 local BodycamConfig = require(ReplicatedStorage.Shared.BodycamConfig)
 
@@ -110,6 +111,8 @@ local Hud = {}
 
 function Hud.start()
 	hideDefaultUi()
+	-- Real bodycam footage has no crosshair.
+	UserInputService.MouseIconEnabled = false
 	local recording, clock = build()
 
 	task.spawn(function()

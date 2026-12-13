@@ -30,6 +30,15 @@ local swayPitch = 0
 local swayRoll = 0
 local landingKick = 0
 
+-- Recoil: a transient kick that recovers, plus a share that permanently moves the aim.
+local KICK_RECOVERY = 12 -- per second
+local kickPitch = 0
+local kickYaw = 0
+local pendingPitch = 0
+local pendingYaw = 0
+
+local fovOffset = 0
+
 local function lerp(from: number, to: number, alpha: number): number
 	return from + (to - from) * math.clamp(alpha, 0, 1)
 end
@@ -57,6 +66,13 @@ local function removeLastOffset()
 	local camera = workspace.CurrentCamera
 	if camera then
 		camera.CFrame *= appliedOffset:Inverse()
+		-- Permanent recoil goes in here, before the default camera reads Camera.CFrame,
+		-- so it becomes part of where the player is looking.
+		if pendingPitch ~= 0 or pendingYaw ~= 0 then
+			camera.CFrame *= CFrame.Angles(math.rad(pendingPitch), math.rad(pendingYaw), 0)
+			pendingPitch = 0
+			pendingYaw = 0
+		end
 	end
 	appliedOffset = CFrame.identity
 end
@@ -67,7 +83,7 @@ local function applyOffset(deltaTime: number)
 		return
 	end
 	elapsed += deltaTime
-	camera.FieldOfView = BodycamConfig.FieldOfView
+	camera.FieldOfView = BodycamConfig.FieldOfView + fovOffset
 
 	-- How fast are we moving along the ground, and are we on it?
 	local groundSpeed = 0
@@ -110,8 +126,12 @@ local function applyOffset(deltaTime: number)
 	landingKick = math.max(landingKick - deltaTime * landing.Recovery, 0)
 	local landingPitch = -landing.Degrees * landingKick * landingKick
 
-	local pitch = bobPitch + swayPitch + idlePitch + landingPitch
-	local yaw = bobYaw + idleYaw
+	local recovery = math.exp(-KICK_RECOVERY * deltaTime)
+	kickPitch *= recovery
+	kickYaw *= recovery
+
+	local pitch = bobPitch + swayPitch + idlePitch + landingPitch + kickPitch
+	local yaw = bobYaw + idleYaw + kickYaw
 	local roll = bobRoll + swayRoll
 
 	appliedOffset = CFrame.Angles(math.rad(pitch), math.rad(yaw), math.rad(roll))
@@ -119,6 +139,30 @@ local function applyOffset(deltaTime: number)
 end
 
 local CameraMotion = {}
+
+-- Recoil kick in degrees. permanentFraction (0-1) of it stays; the rest springs back.
+function CameraMotion.kick(pitchDegrees: number, yawDegrees: number, permanentFraction: number)
+	local keep = math.clamp(permanentFraction, 0, 1)
+	kickPitch += pitchDegrees * (1 - keep)
+	kickYaw += yawDegrees * (1 - keep)
+	pendingPitch += pitchDegrees * keep
+	pendingYaw += yawDegrees * keep
+end
+
+-- The camera without bodycam shake: where the player is actually looking.
+-- Valid from render priority Camera + 2 onward.
+-- Narrow or widen the field of view relative to the bodycam default (e.g. when aiming).
+function CameraMotion.setFovOffset(degrees: number)
+	fovOffset = degrees
+end
+
+function CameraMotion.getSteadyCFrame(): CFrame?
+	local camera = workspace.CurrentCamera
+	if not camera then
+		return nil
+	end
+	return camera.CFrame * appliedOffset:Inverse()
+end
 
 function CameraMotion.start()
 	player.CharacterAdded:Connect(onCharacterAdded)

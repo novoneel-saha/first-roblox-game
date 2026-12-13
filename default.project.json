@@ -8,6 +8,21 @@
       },
       "Assets": {
         "$path": "assets"
+      },
+      "Remotes": {
+        "$className": "Folder",
+        "WeaponFire": {
+          "$className": "RemoteEvent"
+        },
+        "WeaponReload": {
+          "$className": "RemoteEvent"
+        },
+        "WeaponEffect": {
+          "$className": "RemoteEvent"
+        },
+        "AimPitch": {
+          "$className": "UnreliableRemoteEvent"
+        }
       }
     },
     "ServerScriptService": {
