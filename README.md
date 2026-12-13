@@ -2,7 +2,21 @@
 
 My first Roblox experience, written in [Luau](https://luau.org). The code lives in this repo and syncs into Roblox Studio with [Rojo](https://rojo.space).
 
-> Game design and features will be documented here as the game takes shape.
+## The game
+
+A first-person game in the bodycam style: everything is seen through a chest-mounted body camera, so it looks like raw recorded footage.
+
+**Built so far (milestone 1: the bodycam feel)**
+
+- Locked first person, wide lens, camera mounted at chest height
+- Footstep bob, sway when you turn the mouse, idle handheld drift and a jolt on landing
+- Footage look: muted colors, contrast, bloom, slight blur, dark vignette edges
+- Overlay: blinking ● REC, live UTC timestamp, unit number and camera ID
+- Slower walking, hold **Shift** (or the gamepad left stick click) to sprint
+
+All the numbers live in [`src/shared/BodycamConfig.luau`](src/shared/BodycamConfig.luau), so the feel can be tuned without touching the code.
+
+**Next up:** a first map, then the core game mode.
 
 ## Project layout
 

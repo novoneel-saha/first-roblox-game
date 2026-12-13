@@ -28,6 +28,11 @@ The tools are pinned in `rokit.toml`: rojo, selene, stylua and luau-lsp. Install
 - `rojo sourcemap -o sourcemap.json`: sourcemap for luau-lsp.
 - `stylua src`: format. Run it before committing.
 - `selene src`: lint.
+- Type-check (needs `globalTypes.d.luau` from https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/main/scripts/globalTypes.d.luau in the repo root; it's gitignored):
+  `rojo sourcemap default.project.json -o sourcemap.json` then
+  `luau-lsp analyze --platform=roblox --sourcemap=sourcemap.json --definitions=@roblox=globalTypes.d.luau src`
+
+Run stylua, selene and the type check after every change, and fix anything they report before calling the work done.
 
 ## Roblox Studio MCP
 
