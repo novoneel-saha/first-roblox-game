@@ -42,7 +42,7 @@ This is the only Studio MCP registration. Don't add a second one (for example th
 Once connected:
 
 - Call `list_roblox_studios` first and keep the returned `studio_id`.
-- Use Studio's `list_skills` / `skill` tools for Roblox-specific guidance. They match the user's Studio version.
+- Use Studio's `list_roblox_skills` / `get_roblox_skill` (and `get_best_practices`) for Roblox-specific guidance. They match the user's Studio version. Older docs and skills call these `list_skills` / `skill`.
 - Source of truth: scripts belong in `src/` and sync in through Rojo. Don't author or edit scripts in Studio through MCP (`multi_edit`, `execute_luau`) when Rojo manages them, or the next sync will overwrite the change. Use MCP to build and inspect the world (parts, models, terrain, lighting), read console output, and playtest.
 - Before large MCP edits to the place, ask the user to save or publish a version.
 
